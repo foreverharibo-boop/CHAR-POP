@@ -50,10 +50,12 @@ function createUI() {
         }
         _btnStart = null;
     }, { passive: false });
+    document.getElementById('qc-avatar-btn').addEventListener('touchcancel', () => { _btnStart = null; }, { passive: true });
 
     $('#qc-avatar-btn').on('click', function() {
-        // 터치 기기가 아닌 경우(PC 마우스)만 실행
-        if (!('ontouchstart' in window)) togglePicker();
+        // 터치 탭은 touchend의 preventDefault로 후속 click을 막는다.
+        // 터치 지원 여부와 무관하게 실제 마우스 클릭도 허용한다.
+        togglePicker();
     });
 
     // 피커 바깥 터치/클릭 → 닫기
@@ -161,9 +163,10 @@ function populatePicker() {
             }
             _itemStart = null;
         }, { passive: false });
+        $item[0].addEventListener('touchcancel', () => { _itemStart = null; }, { passive: true });
 
         $item.on('click', function() {
-            if (!('ontouchstart' in window)) selectChar(parseInt($(this).data('index')));
+            selectChar(parseInt($(this).data('index')));
         });
 
         $inner.append($item);

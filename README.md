@@ -4,6 +4,20 @@ SillyTavern 확장입니다.
 
 원본 저장소: https://github.com/foreverharibo-boop/CHAR-POP
 
+## 1.0.1 — 터치·마우스 함께 사용
+
+터치 지원 기기에서도 마우스로 캐릭터 목록을 열고 캐릭터를 선택할 수 있습니다. 터치 탭의 중복 실행을 방지하며 스크롤 동작은 유지합니다.
+
+### 입력 회귀 테스트
+
+```sh
+npm install --no-save playwright jquery
+npx playwright install chromium
+node --test tests/input.test.cjs
+```
+
+기존 Chromium 또는 jQuery를 사용하려면 `CHROMIUM_PATH`, `JQUERY_PATH` 환경 변수로 경로를 지정할 수 있습니다.
+
 ## 라이센스 · 원작자 표시와 공개 포크 부탁
 
 이 프로젝트의 자체 코드와 문서는 [GNU AGPLv3 (AGPL-3.0-only)](LICENSE)에 따라 제공합니다.
